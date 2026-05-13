@@ -1,0 +1,31 @@
+﻿<Window x:Class="StrandWPF2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:StrandWPF2"
+        mc:Ignorable="d"
+        Title="Fürdők" Height="450" Width="900" FontSize="20">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="164*"/>
+            <RowDefinition Height="271*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <DataGrid Grid.Column="1" x:Name="Tablazat" d:ItemsSource="{d:SampleData ItemCount=5}" Grid.RowSpan="2" SelectionChanged="Vonal"/>
+        <Label Content="Fürdő Adatai" HorizontalAlignment="Center" VerticalAlignment="Top"/>
+        <Label Content="Név" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,40,0,0"/>
+        <TextBox HorizontalAlignment="Center" Margin="0,82,0,0" TextWrapping="Wrap" x:Name="Nevbe" VerticalAlignment="Top" Width="300"/>
+        <Label Content="Cím" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,122,0,0"/>
+        <TextBox HorizontalAlignment="Center" TextWrapping="Wrap" x:Name="Cimbe" VerticalAlignment="Top" Width="300" Grid.Row="1"/>
+        <Label Content="Ár" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,31,0,0" Grid.Row="1"/>
+        <TextBox HorizontalAlignment="Center" Margin="0,72,0,0" TextWrapping="Wrap" x:Name="Arbe" VerticalAlignment="Top" Width="300" Grid.Row="1"/>
+        <Label Content="Vízhőfok" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,94,0,0" Grid.Row="1"/>
+        <TextBox HorizontalAlignment="Center" Margin="0,135,0,0" TextWrapping="Wrap" x:Name="Vizhofokbe" VerticalAlignment="Top" Width="300" Grid.Row="1"/>
+        <ProgressBar x:Name="Bar" Maximum="100" Minimum="0" HorizontalAlignment="Left" Height="10" Margin="0,184,0,0" Grid.Row="1" VerticalAlignment="Top" Width="295"/>
+        <Button Content="Mentés" Margin="10,210,10,10" Padding="5" HorizontalAlignment="Center" Grid.Row="1" VerticalAlignment="Top" Click="Mentes" Width="280"/>
+    </Grid>
+</Window>
